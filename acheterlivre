@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Les Chemins de l'Exil — Choix de langue</title>
+  <style>
+    :root{
+      --bg:#072031;
+      --accent:#1b7a6b;
+      --text:#ffffff;
+      --muted:rgba(255,255,255,0.85);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%;margin:0}
+    body{
+      background:linear-gradient(180deg,var(--bg), #000 70%);
+      color:var(--text);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+      box-sizing:border-box;
+    }
+    .card{
+      width:360px;
+      max-width:96%;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.45);
+      padding:16px;
+      text-align:center;
+      position:relative;
+      color:var(--text);
+    }
+    .cover{
+      cursor:pointer;
+      border-radius:8px;
+      overflow:hidden;
+      box-shadow:0 8px 20px rgba(0,0,0,0.45);
+    }
+    .cover img{width:100%;height:auto;display:block}
+    h1{font-size:18px;margin:12px 0 6px}
+    p.lead{margin:0;color:var(--muted);font-size:14px}
+    .summary{
+      text-align:left;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:8px;
+      padding:10px;
+      margin-top:12px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.35;
+    }
+    .lang-labels{display:flex;gap:8px;justify-content:center;margin-top:12px}
+    .btn{
+      border:0;padding:10px 12px;border-radius:8px;cursor:pointer;font-weight:700;
+      color: #fff;
+    }
+    .btn-fr{background:var(--accent)}
+    .btn-en{background:rgba(255,255,255,0.12);color:var(--text);border:1px solid rgba(255,255,255,0.06)}
+    .thumbs{display:flex;gap:8px;justify-content:center;margin-top:12px}
+    .thumbs img{width:72px;height:auto;border-radius:6px;box-shadow:0 8px 20px rgba(0,0,0,0.4)}
+    .meta{font-size:12px;color:var(--muted);margin-top:8px}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.55);display:none;align-items:center;justify-content:center;z-index:999}
+    .modal{background:#fff;color:#111;border-radius:10px;padding:16px;max-width:420px;width:92%}
+    .modal h3{margin:0 0 8px}
+    .modal p{margin:0 0 12px;color:#333}
+    .close{background:transparent;border:0;font-size:20px;position:absolute;right:12px;top:8px;cursor:pointer}
+    @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+    /* no-js fallback links */
+    .no-js-links{display:none;margin-top:10px}
+    noscript .no-js-links{display:block}
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="cover" id="openChooser" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="langModal">
+      <img id="mainCover" src="image1.jpg" alt="Couverture du livre — cliquez pour choisir la langue">
+    </div>
+
+    <h1>Les Chemins de l'Exil / The Paths of Exile</h1>
+    <p class="lead">Un roman d'Isaac Admeus — Choisissez la version / Choose your version</p>
+
+    <div class="summary" id="summaries" aria-live="polite">
+      <strong>Résumé (Français)</strong>
+      <p style="margin:8px 0 6px">
+        Mélissa et Marc viennent de deux mondes que tout oppose.
+        Elle lutte pour sa dignité dans une société rongée par l’injustice.
+        Lui découvre, à travers elle, une Haïti qu’on préfère taire.
+      </p>
+      <p style="margin:0 0 8px">
+        De leur rencontre naît un amour fragile, vite menacé par les classes sociales, la jalousie et le mépris.
+        Une humiliation publique brise Mélissa et révèle la violence silencieuse d’un pays où la dignité se paie cher.
+        Entre amour, trahison et drame social, le roman interroge une question essentielle :
+        faut-il partir pour survivre, ou rester pour espérer ?
+      </p>
+
+      <strong style="display:block;margin-top:8px">Summary (English)</strong>
+      <p style="margin:8px 0 0">
+        Melissa and Marc come from two worlds that are completely opposed.
+        She fights for her dignity in a society eaten away by injustice.
+        He discovers, through her, a Haiti people prefer to keep silent.
+      </p>
+      <p style="margin:0 0 6px">
+        From their meeting is born a fragile love, quickly threatened by social class divisions, jealousy and contempt.
+        A public humiliation breaks Melissa and reveals the silent violence of a country where dignity comes at a high price.
+        Between love, betrayal and social drama, the novel asks an essential question:
+        should one leave to survive, or stay to hope?
+      </p>
+    </div>
+
+    <div class="lang-labels" style="margin-top:10px">
+      <button class="btn btn-fr" id="buyFr">Cliquer pour acheter le livre en français</button>
+      <button class="btn btn-en" id="buyEn">Click to buy the book in English</button>
+    </div>
+
+    <div class="thumbs" aria-hidden="false" style="margin-top:12px">
+      <img id="thumbFr" src="image1.jpg" alt="Couverture française">
+      <img id="thumbEn" src="image2.jpg" alt="English cover">
+    </div>
+
+    <div class="meta">
+      <span>Liens Amazon • FR / EN</span>
+    </div>
+
+    <noscript>
+      <div class="no-js-links">
+        <a href="https://a.co/d/bOy3rqa" target="_blank" rel="noopener">Cliquer pour acheter le livre en français</a>
+        <a href="https://amzn.eu/d/6V4AOgQ" target="_blank" rel="noopener">Click to buy the book in English</a>
+      </div>
+    </noscript>
+  </div>
+
+  <!-- Modal (accessible) -->
+  <div id="langModalBackdrop" class="modal-backdrop" role="presentation" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close" id="closeModal" aria-label="Fermer">✕</button>
+      <h3 id="modalTitle">Choisissez la version / Choose the version</h3>
+      <p>Ouvrir la page Amazon en français ou en anglais. / Open the Amazon page in French or English.</p>
+      <div style="display:flex;gap:8px;justify-content:center">
+        <a class="btn btn-fr" id="modalBuyFr" href="https://a.co/d/bOy3rqa" target="_blank" rel="noopener">Cliquer pour acheter (FR)</a>
+        <a class="btn btn-en" id="modalBuyEn" href="https://amzn.eu/d/6V4AOgQ" target="_blank" rel="noopener">Buy (EN)</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Configuration (liens déjà fournis)
+    const CONFIG = {
+      amazonFr: "https://a.co/d/bOy3rqa",
+      amazonEn: "https://amzn.eu/d/6V4AOgQ",
+      // Par défaut on utilise les fichiers fournis : image1.jpg (FR), image2.jpg (EN)
+      mainCover: "image1.jpg",
+      thumbFr: "image1.jpg",
+      thumbEn: "image2.jpg",
+      openInNewTab: true
+    };
+
+    // Raccourcis DOM
+    const openChooser = document.getElementById('openChooser');
+    const backdrop = document.getElementById('langModalBackdrop');
+    const closeModalBtn = document.getElementById('closeModal');
+    const buyFr = document.getElementById('buyFr');
+    const buyEn = document.getElementById('buyEn');
+
+    // Utilitaires pour couleur dominante (moyenne simple)
+    function setColorsFromImage(imgSrc){
+      const img = new Image();
+      img.crossOrigin = "Anonymous";
+      img.src = imgSrc;
+      img.onload = () => {
+        try {
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          const w = Math.min(img.width, 200);
+          const h = Math.min(img.height, 200);
+          canvas.width = w;
+          canvas.height = h;
+          ctx.drawImage(img, 0, 0, w, h);
+          const data = ctx.getImageData(0,0,w,h).data;
+          let r=0,g=0,b=0,count=0;
+          for(let i=0;i<data.length;i+=4){
+            const alpha = data[i+3];
+            if(alpha < 128) continue;
+            r += data[i];
+            g += data[i+1];
+            b += data[i+2];
+            count++;
+          }
+          if(count === 0) return;
+          r = Math.round(r/count);
+          g = Math.round(g/count);
+          b = Math.round(b/count);
+          const brightness = (r*299 + g*587 + b*114)/1000;
+          // couleur d'accent (teinte légèrement plus claire)
+          const accent = `rgb(${Math.min(255, r+18)}, ${Math.min(255, g+18)}, ${Math.min(255, b+18)})`;
+          const bg = `rgb(${Math.floor(r*0.12)}, ${Math.floor(g*0.12)}, ${Math.floor(b*0.12)})`;
+          document.documentElement.style.setProperty('--accent', accent);
+          document.documentElement.style.setProperty('--bg', `linear-gradient(180deg, rgba(${r},${g},${b},0.18), rgba(0,0,0,0.6))`);
+          // decide text color based on brightness
+          const text = brightness > 140 ? '#0b1420' : '#ffffff';
+          document.documentElement.style.setProperty('--text', text);
+        } catch(e){
+          // ignore color extraction failures
+          console.warn('Color extraction failed', e);
+        }
+      };
+      img.onerror = () => { /* silent */ };
+    }
+
+    // Appliquer images
+    document.getElementById('mainCover').src = CONFIG.mainCover;
+    document.getElementById('thumbFr').src = CONFIG.thumbFr;
+    document.getElementById('thumbEn').src = CONFIG.thumbEn;
+
+    // Tenter d'extraire la couleur depuis la couverture française (image1.jpg)
+    setColorsFromImage(CONFIG.mainCover);
+
+    // Ouvrir modal simple
+    function openModal(){
+      backdrop.style.display = 'flex';
+      backdrop.setAttribute('aria-hidden','false');
+      // move focus to first link
+      document.getElementById('modalBuyFr').focus();
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(){
+      backdrop.style.display = 'none';
+      backdrop.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+      openChooser.focus();
+    }
+
+    openChooser.addEventListener('click', openModal);
+    openChooser.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(); }});
+    closeModalBtn && closeModalBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', e => { if(e.target === backdrop) closeModal(); });
+    document.addEventListener('keydown', e => { if(e.key === 'Escape' && backdrop.style.display === 'flex') closeModal(); });
+
+    function openLink(url){
+      if(CONFIG.openInNewTab) window.open(url, '_blank', 'noopener');
+      else window.location.href = url;
+    }
+
+    buyFr.addEventListener('click', () => openLink(CONFIG.amazonFr));
+    buyEn.addEventListener('click', () => openLink(CONFIG.amazonEn));
+    // modal buttons already have hrefs; keep them pointing to the links
+
+    // Option: helper to update images from outside (useful si tu veux remplacer par data-uri)
+    window.setBookImages = function({ main, frThumb, enThumb } = {}){
+      if(main) { document.getElementById('mainCover').src = main; document.getElementById('thumbFr').src = main; setColorsFromImage(main); }
+      if(frThumb) document.getElementById('thumbFr').src = frThumb;
+      if(enThumb) document.getElementById('thumbEn').src = enThumb;
+    };
+  </script>
+</body>
+</html>
